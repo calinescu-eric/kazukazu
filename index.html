@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kazukazu: learn Japanese numbers</title>
+<meta name="description" content="Learn Japanese numbers by repeating them until they stick. Digits to kana and back, from 0 to 99,999. Free, no account, works on your phone.">
+<meta property="og:title" content="Kazukazu"><meta property="og:description" content="Learn Japanese numbers by repeating them until they stick. Digits to kana and back, from 0 to 99,999. Free, no account, works on your phone."><meta property="og:type" content="website">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Kazukazu">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1a66a6">
+<script>
+// Theme is set before anything is drawn: the viewer's own choice first, then the page's host, then the device.
+(function(){var r=document.documentElement,m=null;try{m=localStorage.getItem('jp-number-drill-1-mode')}catch(e){}
+window.kzMode=m;r.setAttribute('data-now',m||r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))})()
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<style>
+/* A public bathhouse: painted Fuji mural, wooden shoe-locker tags, white tiles, deep water. Plain colours per theme, so older iPads work. */
+:root{color-scheme:light;--bg:#fff;--ink:#10263a;--soft:#4a6075;--line:#cddbe6;--sky1:#1a66a6;--sky2:#8fcdec;--fuji:#2b5f94;--fuji2:#214c79;--snow:#fff;--pine:#1f6b4f;--water:#0d4b80;--mark:#b8230f;--pick:#0d4b80;--pickink:#fff;--key:#fff;--keyink:#10263a;--keyedge:#a9c3d8;--wood:#efd0a0;--wood2:#dfb57b;--wink:#33200f;--red:#a61d0f}
+:root[data-now=dark]{color-scheme:dark;--bg:#0c1722;--ink:#e9f0f6;--soft:#a5b8c9;--line:#2a3d4f;--sky1:#081c33;--sky2:#24598c;--fuji:#12304f;--fuji2:#0c243d;--snow:#c9dcec;--pine:#0e3a2d;--water:#06182a;--mark:#ff8f7d;--pick:#8fcdec;--pickink:#06182a;--key:#1b3a57;--keyink:#fff;--keyedge:#0c2339}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;overflow-x:hidden}
+.jp{font-family:"Klee One","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;font-weight:600}
+h1,h2,h3,p{margin:0}h1,h2{line-height:1.1;font-weight:900}h2{font-size:clamp(24px,3.4vw,32px)}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}[hidden]{display:none!important}
+#app{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body><div id="app">
+
+<style>
+header{background:var(--sky1);color:#fff;display:flex;align-items:center;gap:12px;padding:8px max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left));padding-top:calc(8px + env(safe-area-inset-top))}
+h1{font-size:26px;flex:1}
+#mode{display:flex;align-items:center;gap:8px;border:0;border-radius:22px;background:#fff;color:#10263a;font-weight:700;padding:0 16px 0 12px}
+svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#mode .sun,[data-now=dark] #mode .moon{display:none}[data-now=dark] #mode .sun{display:block}
+header :focus-visible{outline-color:var(--wood)}
+nav{display:flex}nav a{color:inherit;text-decoration:none;font-weight:700;font-size:13px}
+@media(max-width:799px){
+ nav{position:fixed;z-index:5;left:0;right:0;bottom:0;background:var(--bg);color:var(--soft);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+ nav a{flex:1;display:grid;justify-items:center;gap:1px;padding:7px 0 6px;line-height:1.25}
+ nav a[aria-current]{color:var(--pick);box-shadow:inset 0 3px 0 var(--pick)}
+ #app{padding-bottom:calc(57px + env(safe-area-inset-bottom))}
+}
+@media(max-width:799px) and (max-height:590px){ /* short phones and landscape: tabs move up as icons */
+ nav{position:static;background:none;color:#fff;border:0;padding:0;flex:none}nav a{padding:0;width:40px;min-height:44px;align-content:center;border-radius:8px}nav a span,#modet{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ nav a[aria-current]{color:#10263a;background:#fff;box-shadow:none}#mode{padding:0 11px}#app{padding-bottom:0}h1{font-size:19px}header{gap:4px;padding-top:calc(4px + env(safe-area-inset-top));padding-bottom:4px}
+}
+@media(min-width:800px){
+ header{padding-left:28px;padding-right:28px;gap:20px}h1{flex:none;font-size:30px}nav{flex:1;gap:4px}
+ nav a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 13px;border-radius:22px;font-size:16px}nav a:hover{background:#ffffff24}nav a[aria-current]{background:#ffffff33}
+}
+.typing header,.typing nav{display:none}.typing #app{min-height:var(--vh);padding-bottom:0}
+</style>
+<header>
+<h1>Kazukazu</h1>
+<nav aria-label="Pages">
+<a href="#drill" data-view="drill"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16h-4v-3h-3v3H8v-3H6v3H4zM9 10h6"/></svg><span>Drill</span></a>
+<a href="#sprint" data-view="sprint"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="7.500"/><path d="M12 14V9.500M9.500 2.500h5M18 6.500l1.500 1.500"/></svg><span>Sprint</span></a>
+<a href="#numbers" data-view="numbers"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6.500v6.500H4zM13.500 4H20v6.500h-6.500zM4 13.500h6.500V20H4zM13.500 13.500H20V20h-6.500z"/></svg><span>Numbers</span></a>
+<a href="#progress" data-view="progress"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M12 20V9M19 20V4"/></svg><span>Progress</span></a>
+<a href="#guide" data-view="guide"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3.500 4.500v14c3.500 0 6.500.5 8.500 2 2-1.500 5-2 8.500-2v-14C17 4.500 14 5 12 6.500zm0 0v14"/></svg><span>Guide</span></a>
+</nav>
+<button id="mode" type="button"><svg class="i moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.500 14.600A8.600 8.600 0 0 1 9.400 3.500 9.300 9.300 0 1 0 20.500 14.600z"/></svg><svg class="i sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M4.900 19.100l1.800-1.800M17.300 6.700l1.800-1.800"/></svg><span id="modet">Dark mode</span></button>
+</header>
+
+<style>
+#v-drill{flex:1;display:flex;flex-direction:column;background:var(--water)}
+.mural{flex:1;position:relative;overflow:hidden;background:linear-gradient(var(--sky1),var(--sky2));display:grid;align-items:center;padding:28px 16px 16px;min-height:220px}
+.mural>svg{position:absolute;left:0;top:0;width:100%;height:100%}
+.mural::after{content:"";position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.13) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(255,255,255,.13) 0 1px,transparent 1px 44px)}
+.tagbox{position:relative;z-index:1;filter:drop-shadow(0 8px 0 rgba(0,0,0,.2));width:100%;max-width:560px;margin:0 auto}
+.tag{background:repeating-linear-gradient(94deg,transparent 0 17px,rgba(178,122,58,.12) 17px 19px,transparent 19px 31px,rgba(178,122,58,.09) 31px 32px),linear-gradient(160deg,var(--wood),var(--wood2));color:var(--wink);border-radius:10px;padding:10px 12px 22px;text-align:center;display:grid;grid-template-rows:auto minmax(64px,1fr) auto;min-height:clamp(176px,31vh,310px);
+ clip-path:polygon(0 0,100% 0,100% 100%,84% 100%,84% calc(100% - 14px),78% calc(100% - 14px),78% 100%,46% 100%,46% calc(100% - 14px),40% calc(100% - 14px),40% 100%,16% 100%,16% calc(100% - 14px),10% calc(100% - 14px),10% 100%,0 100%)}
+#ask{font-size:15px;font-weight:700}
+#big{align-self:center;line-height:1.15;font-size:clamp(64px,17vw,108px)}
+#big.m{font-size:clamp(46px,12vw,76px)}#big.l{font-size:clamp(31px,8vw,48px)}#big.xl{font-size:clamp(25px,6.4vw,38px)}
+#big span,#ans span{display:inline-block;margin:0 .13em}
+#ans{height:58px;font-size:26px;line-height:1.25;display:grid;align-content:center;justify-items:center}
+#ans small{font:500 15px/1.35 "Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+#ans.no{color:var(--red)}#ans.no small{color:var(--wink)}
+.tag.long{grid-template-rows:auto minmax(44px,1fr) auto}.tag.long #big{font-size:40px}.tag.long #ans{height:auto;min-height:58px;font-size:21px}.tag.long #ans small{font-size:14px}
+#ans .ent{min-width:110px;padding:0 12px 2px;border-bottom:3px solid var(--wink);min-height:38px}
+.ok .tag{animation:pop .28s}@keyframes pop{40%{transform:translateY(-7px)}}.bad .tag{animation:shk .3s}@keyframes shk{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.water{color:#fff;padding:0 16px 12px}.water>div{max-width:560px;margin:0 auto}.water :focus-visible{outline-color:var(--wood)}
+#track{height:8px;border-radius:0 0 4px 4px;background:rgba(255,255,255,.2);overflow:hidden}#bar{height:100%;width:0;background:var(--wood);transition:width .25s}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+#stat{font-size:15px;font-weight:500;font-variant-numeric:tabular-nums;line-height:1.3}
+#side{flex:none;border:0;background:none;color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:4px;padding:0 0 0 12px}
+#io{display:grid;align-items:center}#io>*{grid-area:1/1}
+#pad{--kh:clamp(44px,7.200vh,62px);display:grid;gap:6px;height:calc(var(--rows)*var(--kh) + (var(--rows) - 1)*6px);grid-auto-rows:minmax(0,1fr);user-select:none;-webkit-user-select:none}
+#pad button{min-height:0;border:0;border-radius:8px;background:var(--key);color:var(--keyink);box-shadow:0 3px 0 var(--keyedge);font-size:clamp(16px,4.900vw,24px);font-weight:700;padding:0}
+#pad.six button.jp{font-size:clamp(14px,4vw,21px)}#pad button.jp{font-weight:600}
+#pad button:active{transform:translateY(3px);box-shadow:none}
+#pad .c{background:rgba(255,255,255,.16);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.25);font-size:17px}#pad .g,.go{background:var(--wood)!important;color:var(--wink)!important}#pad .g{box-shadow:0 3px 0 #a87d43;font-size:17px}
+#pad.tall{--kh:clamp(44px,6.100vh,58px)}
+.off{visibility:hidden}
+#form{display:flex;gap:10px}#answer{flex:1;height:56px;border:0;border-radius:8px;background:#fff;color:#10263a;font-size:23px;font-weight:700;text-align:center;padding:0 12px}#answer::placeholder{color:#5b7186;font-weight:500;font-size:18px}
+#form button,#acts button{border-radius:8px;border:0;background:rgba(255,255,255,.16);color:#fff;font-weight:700;padding:0 18px;min-height:56px;font-size:17px}
+#acts{display:flex;flex-wrap:wrap;gap:10px}#acts button{flex:1 1 150px}
+@media(max-height:760px){.full .tag{min-height:172px}.full .mural{min-height:0;padding:22px 16px 12px}.full .water{padding-bottom:8px}.full .row{min-height:44px}}@media(max-width:799px) and (max-height:590px){.mural,.full .mural{padding:12px 14px 8px;min-height:0}.tag,.full .tag{min-height:166px;padding:8px 12px 18px}#ans{height:54px}.water{padding-bottom:7px}.row{min-height:44px}}
+@media(min-width:800px){.mural{padding-top:64px}.water{padding-bottom:26px}}
+@media(max-height:520px) and (min-width:560px){#v-drill{flex-direction:row}.mural,.water{flex:1}.mural,.full .mural{padding:12px;min-height:0}.water,.full .water{padding-bottom:5px}.tag,.full .tag{min-height:200px}#pad,#pad.tall{--kh:39px}}
+.typing .mural{padding:10px 12px;min-height:0}.typing .tag{min-height:0;padding:8px 12px 20px;grid-template-rows:auto minmax(56px,1fr) auto}.typing #big{font-size:46px}.typing #big.l,.typing #big.xl{font-size:27px}
+</style>
+<main id="v-drill" hidden>
+<div class="mural" id="mural">
+<svg viewBox="-2400 0 6000 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<g fill="var(--snow)" opacity=".85"><path d="M200 130q10-26 42-22 16-28 50-16 34-10 42 18 34-2 34 20z"/><path d="M870 116q12-24 42-20 20-24 50-10 30-8 40 14 30 0 32 16z"/><path d="M1080 236q8-18 30-14 16-18 40-6 26-4 30 20z"/><path d="M-160 206q10-26 42-22 16-28 50-16 34-10 42 18 34-2 34 20z"/></g>
+<path d="M90 430C330 372 440 164 536 42q18-14 30-4 16 8 30-2 18-10 36 2 16 10 32 4C760 164 872 372 1110 430z" fill="var(--fuji)"/>
+<path d="M664 42C760 164 872 372 1110 430H700c40-120-10-280-36-388z" fill="var(--fuji2)"/>
+<path d="M536 42q18-14 30-4 16 8 30-2 18-10 36 2 16 10 32 4 40 52 80 104l-34-18-20 40-34-46-26 56-30-52-30 44-24-46-36 34-16-20-30 12q38-48 72-108z" fill="var(--snow)"/>
+<g fill="var(--pine)"><path id="pines" d="M0 400q120-52 260-20 120-26 210 24 160-28 300 0 110-40 220-14 110-26 210 10v64H0z"/><use href="#pines" x="-1199"/><use href="#pines" x="-2398"/><use href="#pines" x="1199"/><use href="#pines" x="2398"/></g>
+</svg>
+<div class="tagbox"><div class="tag" id="tag"><p id="ask" aria-live="polite">Which number is it?</p><div id="big" class="jp" aria-live="polite"></div><div id="ans" class="jp" aria-live="polite"></div></div></div>
+</div>
+<div class="water">
+<div id="track"><div id="bar"></div></div>
+<div class="row"><span id="stat"></span><button id="side" type="button">Show me</button></div>
+<div id="io">
+<div id="pad" style="--rows:4"></div>
+<form id="form"><input id="answer" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Your answer"><button class="go" id="go">Check</button></form>
+<div id="acts"></div>
+</div></div>
+</main>
+
+<style>
+.page{flex:1;width:100%;max-width:1080px;margin:0 auto;padding:26px max(16px,3vw) 44px}
+.page>*+*{margin-top:36px}.lead{color:var(--soft);margin-top:6px;max-width:62ch}
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:16px}
+.sets button{text-align:left;border:2px solid var(--line);border-radius:10px;background:none;padding:10px 12px;line-height:1.3}
+.sets b{display:block;font-size:18px;font-variant-numeric:tabular-nums}.sets small{font-size:14px;color:var(--soft)}
+.sets i,.wall i{display:block;height:5px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:8px}.sets i::after,.wall i::after{content:"";display:block;height:100%;width:var(--w);background:var(--pick)}
+.sets [aria-pressed=true]{background:var(--pick);border-color:var(--pick);color:var(--pickink)}.sets [aria-pressed=true] small{color:inherit}.sets [aria-pressed=true] i{background:rgba(128,150,170,.5)}.sets [aria-pressed=true] i::after{background:var(--wood)}
+[data-now=dark] .sets [aria-pressed=true] i::after{background:var(--water)}
+.btn{border:2px solid var(--line);border-radius:10px;background:none;padding:0 16px;font-weight:700}.btn.main{background:var(--pick);border-color:var(--pick);color:var(--pickink)}.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.opts{display:grid;gap:22px 44px;margin-top:16px}@media(min-width:760px){.opts{grid-template-columns:1fr 1fr}}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:700;padding:0;margin-bottom:6px}
+.seg{display:flex;border:2px solid var(--line);border-radius:10px;overflow:hidden}.seg button{flex:1;border:0;background:none;padding:6px;font-weight:500;line-height:1.25}.seg button+button{border-left:2px solid var(--line)}.seg [aria-pressed=true]{background:var(--pick);color:var(--pickink);font-weight:700}.seg :focus-visible{outline-offset:-4px}
+.chk{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer}.chk input{width:22px;height:22px;accent-color:var(--pick);flex:none;margin:0}
+</style>
+<main id="v-numbers" class="page" hidden>
+<section><h2>Pick your numbers</h2><p class="lead">Choose one or more. Start small and add the next set once this one feels easy.</p><div class="sets" id="sets"></div><div class="btns"><a class="btn main" href="#drill" id="todrill" style="display:inline-flex;align-items:center;text-decoration:none;min-height:48px">Drill these</a><button class="btn" id="swap">Swap the random ones</button></div></section>
+<section><h2>How to drill</h2><div class="opts">
+<fieldset><legend>Show me</legend><div class="seg" id="dir"></div></fieldset>
+<fieldset><legend>Answer with</legend><div class="seg" id="input"></div></fieldset>
+<fieldset><legend>Learned after this many right in a row</legend><div class="seg" id="need"></div></fieldset>
+<fieldset><legend>Extras</legend>
+<label class="chk"><input type="checkbox" id="intro">Show me a new number before asking it</label>
+<label class="chk"><input type="checkbox" id="romaji">Show romaji in answers</label>
+<label class="chk"><input type="checkbox" id="kanji">Show kanji in answers</label></fieldset>
+</div></section>
+</main>
+
+<style>
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:18px 24px;margin-top:16px}.figs b{display:block;font-size:clamp(38px,8vw,54px);line-height:1;font-weight:900;font-variant-numeric:tabular-nums}.figs span{color:var(--soft)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:26px;text-align:center;font-size:14px}
+.week div{display:flex;flex-direction:column;justify-content:flex-end;height:132px}.week i{display:block;background:var(--pick);border-radius:4px 4px 0 0;min-height:3px;margin:3px 0 5px}.week .z i{background:var(--line)}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px;margin-top:16px}
+.wall button{min-height:62px;border-radius:8px;border:2px solid var(--line);background:none;padding:6px 8px 8px;font-size:18px;line-height:1.15;font-variant-numeric:tabular-nums;display:flex;flex-direction:column;justify-content:center;align-items:stretch}
+.wall button.k{font-size:14px}.wall .s{background:linear-gradient(160deg,var(--wood),var(--wood2));border-color:var(--wood2);color:var(--wink)}.wall .s i{display:none}.wall .x{border-color:var(--mark)}
+#code{width:100%;min-height:76px;margin-top:14px;border:2px solid var(--line);border-radius:10px;background:none;padding:10px 12px;font-size:16px;word-break:break-all}
+#codemsg{min-height:24px;margin-top:8px;font-weight:500}
+</style>
+<main id="v-progress" class="page" hidden>
+<section><h2>Your progress</h2><div class="figs" id="figs"></div><div class="week" id="week" role="img" aria-label="Answers per day, last seven days"></div></section>
+<section><h2>Your wall</h2><p class="lead">Every number in your chosen sets. A tag turns to wood once you know it, and a red edge means you missed it last time. Tap one to see its reading.</p><div class="wall" id="wall"></div><div class="btns"><button class="btn" id="reset">Start these numbers over</button></div></section>
+<section><h2>Move to another device</h2><p class="lead">Progress stays in this browser. Copy your code here, then paste it into Kazukazu on the other device.</p><textarea id="code" aria-label="Progress code" placeholder="Paste a code here" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><div class="btns"><button class="btn main" id="copy">Copy my code</button><button class="btn" id="paste">Load this code</button></div><p id="codemsg" aria-live="polite"></p></section>
+</main>
+
+<style>
+#try{width:100%;max-width:300px;height:60px;border:2px solid var(--pick);border-radius:10px;background:none;font-size:28px;font-weight:900;text-align:center;font-variant-numeric:tabular-nums}
+.build{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;min-height:92px}.build div{flex:1 1 98px;max-width:220px;background:linear-gradient(160deg,var(--wood),var(--wood2));color:var(--wink);border-radius:10px;padding:14px 3px;text-align:center}.build b{display:block;font-size:22px;line-height:1.1}.build span{display:block;font-size:clamp(14px,3.9vw,19px);white-space:nowrap}.build small{font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:19px;margin-top:14px}th,td{text-align:left;padding:9px 8px 9px 0;border-bottom:1px solid var(--line);white-space:nowrap}thead th{font:700 15px "Zen Kaku Gothic New",sans-serif;color:var(--soft)}tbody th{font-size:20px}
+td em{font-style:normal;color:var(--mark);text-decoration:underline;text-underline-offset:4px}
+.notes{display:grid;gap:20px 40px}@media(min-width:760px){.notes{grid-template-columns:repeat(3,minmax(0,1fr))}}.notes h3{font-size:18px;margin-bottom:3px}.notes p{word-break:keep-all}
+@media(max-width:600px){table{font-size:14px}th,td{padding-right:4px}tbody th{font-size:16px}thead th{font-size:13px}}
+</style>
+<main id="v-guide" class="page" hidden>
+<section><h2>Try any number</h2><p class="lead">Type a number up to 99,999 and see how it is built.</p><div style="margin-top:14px"><input id="try" type="text" inputmode="numeric" maxlength="6" value="3684" autocomplete="off" aria-label="A number to read"></div><div class="build" id="build" aria-live="polite"></div></section>
+<section><h2>The whole system in one table</h2><table><thead><tr><th scope="col"></th><th scope="col">Ones</th><th scope="col">Tens</th><th scope="col">Hundreds</th><th scope="col">Thousands</th></tr></thead><tbody id="ref" class="jp"></tbody></table></section>
+<section class="notes">
+<div><h3>Five that change sound</h3><p>300, 600, 800, 3,000 and 8,000 are underlined in the table. Everything else just joins together.</p></div>
+<div><h3>0, 4, 7 and 9 have two names</h3><p>ゼロ or れい, よん or し, なな or しち, きゅう or く. The drill shows the second name now and then, once you know the first.</p></div>
+<div><h3>10,000 is a new unit</h3><p>It is いちまん, with いち in front. 100 and 1,000 are normally just ひゃく and せん. So 36,800 is さんまん ろくせん はっぴゃく.</p></div>
+</section>
+</main>
+</div>
+
+<script>
+{
+const $=i=>document.getElementById(i),root=document.documentElement,KEY='jp-number-drill-1';
+// ---- numbers -------------------------------------------------------------
+const O=[,['いち','ichi','一'],['に','ni','二'],['さん','san','三'],['よん','yon','四'],['ご','go','五'],['ろく','roku','六'],['なな','nana','七'],['はち','hachi','八'],['きゅう','kyuu','九']];
+const ALT1={4:['し','shi'],7:['しち','shichi'],9:['く','ku']},J={10:'十',100:'百',1000:'千'};
+// digits that change sound: [tiles, romaji]
+const ODD={300:[['さん','びゃく'],'sanbyaku'],600:[['ろっ','ぴゃく'],'roppyaku'],800:[['はっ','ぴゃく'],'happyaku'],3000:[['さん','ぜん'],'sanzen'],8000:[['はっ','せん'],'hassen']};
+const UNIT={10:['じゅう','juu'],100:['ひゃく','hyaku'],1000:['せん','sen'],10000:['まん','man']};
+function place(d,u){ // digit d at unit u -> v value, t tiles, k kana, r romaji, j kanji, alt other readings
+  const [k,r,j]=O[d],v=d*u;let t,ro,alt=[];
+  if(u===1){t=[k];ro=r;if(ALT1[d])alt=[ALT1[d]]}
+  else if(ODD[v])[t,ro]=ODD[v];
+  else{const bare=d===1&&u<10000;t=bare?[UNIT[u][0]]:[k,UNIT[u][0]];ro=(bare?'':r)+UNIT[u][1]}
+  if(u===10&&ALT1[d])alt=[[ALT1[d][0]+'じゅう',ALT1[d][1]+'juu']];
+  if((u===100||u===1000)&&d===7)alt=[['しち'+UNIT[u][0],'shichi'+UNIT[u][1]]];
+  if(v===1000)alt=[['いっせん','issen']];
+  return{v,t,k:t.join(''),r:ro,j:u===1?j:u===10000?j+'万':(d>1?j:'')+J[u],alt};
+}
+function parts(n){
+  if(!n)return[{v:0,t:['ゼロ'],k:'ゼロ',r:'zero',j:'〇',alt:[['れい','rei'],['まる','maru']]}];
+  return[10000,1000,100,10,1].flatMap(u=>{const d=Math.floor(n/u)%10;return d?[place(d,u)]:[]});
+}
+const tiles=n=>parts(n).flatMap(p=>p.t),fmt=n=>n.toLocaleString('en-US');
+const nk=s=>s.normalize('NFKC').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/[\s、。・]/g,'');
+const nr=s=>s.normalize('NFKC').toLowerCase().replace(/ū/g,'uu').replace(/ō/g,'ou').replace(/[^a-z]/g,'').replace(/[zj]y/g,'j').replace(/si/g,'shi').replace(/ti/g,'chi').replace(/m(?=[bp])/g,'n').replace(/nn/g,'n');
+function forms(n){
+  let a=[['','']];for(const p of parts(n))a=a.flatMap(([k,r])=>[[p.k,p.r],...p.alt].map(x=>[k+x[0],r+x[1]]));
+  return{k:a.map(x=>nk(x[0])),r:a.map(x=>nr(x[1])),j:parts(n).map(p=>p.j).join('')};
+}
+const shortK=s=>s.replace(/ゅう/g,'ゅ'),shortR=s=>s.replace(/uu/g,'u');
+function judge(text,n,dir){ // ok | near | no | digits | words | ''
+  const t=text.normalize('NFKC').trim();if(!t)return'';
+  if(dir==='jp'){const d=t.replace(/[\s,.']/g,'');return/^\d+$/.test(d)?(+d===n?'ok':'no'):'digits'}
+  if(/^[\d\s,.]+$/.test(t))return'words';
+  const f=forms(n);
+  if(/^[a-zūō\s'’\-]+$/i.test(t)){const r=nr(t);return f.r.includes(r)?'ok':f.r.some(x=>shortR(x)===shortR(r))?'near':'no'}
+  const k=nk(t);return f.k.includes(k)||k===f.j?'ok':f.k.some(x=>shortK(x)===shortK(k))?'near':'no';
+}
+// ---- sets ----------------------------------------------------------------
+const span=(a,b,s=1)=>Array.from({length:Math.floor((b-a)/s)+1},(_,i)=>a+i*s),any=a=>a[Math.floor(Math.random()*a.length)];
+const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.floor(Math.random()*i--);[a[i],a[j]]=[a[j],a[i]]}return a};
+function rnd(a,b,c,skip,step=1){const s=new Set;while(s.size<c){const n=a+Math.floor(Math.random()*((b-a)/step+1))*step;if(n%skip)s.add(n)}return[...s]}
+const draw={d2:()=>rnd(21,99,24,10),d3:()=>rnd(101,999,24,100),d4:()=>rnd(1001,9999,24,1000),d5:()=>[10000,20000,30000,80000,...rnd(10100,99900,8,10000,100)]};
+const SETS=[['a','0 to 10','Start here',span(0,10)],['b','11 to 19','じゅう + one',span(11,19)],['c','20 to 90','Tens',span(20,90,10)],['d2','21 to 99','24 at random'],['h','100 to 900','Hundreds',span(100,900,100)],['d3','101 to 999','24 at random'],['t','1,000 to 9,000','Thousands',span(1000,9000,1000)],['d4','1,001 to 9,999','24 at random'],['d5','10,000 and up','With まん'],['irr','Sound changes','300, 600, 800…',[300,600,800,3000,8000,360,615,888,3600,8300]]];
+const setOf=id=>SETS.find(s=>s[0]===id);
+// ---- saved state ---------------------------------------------------------
+const today=()=>{const d=new Date;return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)};
+const blank=()=>({v:2,sets:['a'],dir:'mix',input:'',need:3,intro:true,romaji:true,kanji:false,score:{},miss:{},draw:{},days:{},best:{}});
+function clean(o){ // saved data and pasted codes are only ever read as plain numbers and known words
+  const c=blank();if(!o||typeof o!=='object')return c;
+  const num=(x,b)=>Number.isFinite(+x)?Math.min(b,Math.max(0,Math.round(+x))):0,good=k=>/^\d{1,5}$/.test(k);
+  if([2,3,5].includes(+o.need))c.need=+o.need;
+  if(['mix','num','jp'].includes(o.dir))c.dir=o.dir;if(['pad','keys'].includes(o.input))c.input=o.input;
+  for(const k of['intro','romaji','kanji'])if(typeof o[k]==='boolean')c[k]=o[k];
+  for(const k in o.score||{})if(good(k)){const q=o.score[k]||{},s=num(q.s,99);c.score[+k]={s,m:num(q.m,9999),lv:q.lv===undefined?(s>=c.need?1:0):num(q.lv,9),at:q.at===undefined?today()+1:num(q.at,99999)};if(q.l==='jp'||q.l==='num')c.score[+k].l=q.l;if(q.b)c.score[+k].b=1}
+  for(const k in o.miss||{})if(good(k))c.miss[+k]=num(o.miss[k],9999)||1;
+  for(const id in draw)if(o.draw&&Array.isArray(o.draw[id])){const a=o.draw[id].map(Number).filter(n=>Number.isInteger(n)&&n>0&&n<1e5).slice(0,30);if(a.length)c.draw[id]=a}
+  for(const k in o.days||{})if(good(k)&&Array.isArray(o.days[k]))c.days[+k]=[num(o.days[k][0],1e6),num(o.days[k][1],1e6)];
+  for(const k in o.best||{})if(/^[a-z0-9,|]{1,60}$/.test(k))c.best[k]=num(o.best[k],999);
+  if(Array.isArray(o.sets)){const s=o.sets.filter(id=>setOf(id)||(id==='miss'&&Object.keys(c.miss).length));if(s.length)c.sets=[...new Set(s)]}
+  return c;
+}
+let S=blank();
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}},save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const nums=id=>{if(id==='miss')return Object.keys(S.miss).map(Number);const f=setOf(id)[3];if(f)return f;if(!S.draw[id])S.draw[id]=draw[id]();return S.draw[id]};
+const sc=n=>S.score[n]||{s:0,lv:0},known=n=>sc(n).lv>0,all=()=>Object.keys(S.score).map(Number);
+const label=()=>S.sets.length>1?S.sets.length+' sets':S.sets[0]==='miss'?'My misses':setOf(S.sets[0])[1];
+// ---- drill ---------------------------------------------------------------
+let view='drill',order=[],due={},turn=0,card=null,phase='',E=[],timer=0,wait=0,undo=null,free=false,sprint=null,put='',msg='';
+const GAP=[0,1,2,4,8,16,32,60,90,120];
+const coarse=matchMedia('(pointer:coarse)').matches,mode=()=>S.input||(coarse?'pad':'keys');
+function pool(){order=[...new Set(S.sets.flatMap(id=>mix(nums(id))))];due={};free=false}
+const waiting=()=>all().filter(n=>known(n)&&sc(n).at<=today());
+function deal(n,kind){
+  const q=sc(n),dir=S.dir!=='mix'?S.dir:kind==='sprint'?any(['jp','num']):q.l==='jp'?'num':'jp';
+  const p=parts(n),a=p[0].alt;
+  card={n,kind,dir,ones:mix(O.slice(1).map(o=>o[0]).concat(order.includes(0)||!n?['ゼロ']:[]))};
+  if(dir==='jp'&&n<10&&a.length&&(q.s>1||known(n))&&Math.random()<.4)card.alt=a[0][0];
+  const isNew=kind==='learn'&&!S.score[n]&&S.intro&&(p.length===1);
+  phase=isNew?'new':'ask';paint();
+}
+function pick(live,prev,wasNew){ // a few numbers in play at a time; a fresh one only when the others are settling
+  const seen=live.filter(n=>S.score[n]),fresh=live.filter(n=>!S.score[n]),rest=mix(seen.filter(n=>n!==prev)).sort((a,b)=>(due[a]||0)-(due[b]||0)),weak=seen.filter(n=>sc(n).s<2).length;
+  if(fresh.length&&(!rest.length||(weak<3&&seen.length<7&&!wasNew)))return fresh[0];
+  return rest.length?any(rest.slice(0,3)):live[0];
+}
+function next(){
+  clearTimeout(timer);clearTimeout(wait);undo=null;E=[];put=msg='';
+  if(composing){$('answer').blur();$('answer').focus();composing=false}
+  $('answer').value='';
+  const prev=card?card.n:-1,wasNew=phase==='new';
+  if(sprint){const o=order.filter(n=>n!==prev);return deal(any(o.length?o:order),'sprint')}
+  turn++;
+  const live=[...new Set([...order,...all().filter(n=>sc(n).b)])].filter(n=>!known(n)),rev=waiting().filter(n=>n!==prev),old=all().filter(n=>known(n)&&n!==prev);
+  if(rev.length&&(turn%3===0||!live.length))return deal(any(rev),'review');
+  if(live.length)return old.length>2&&turn%6===5?deal(any(old),'extra'):deal(pick(live,prev,wasNew),'learn');
+  if(free){const o=order.filter(n=>n!==prev);return deal(any(o.length?o:order),'extra')}
+  card=null;phase='done';paint();
+}
+function mark(ok){
+  const d=S.days[today()]||(S.days[today()]=[0,0]);d[ok?0:1]++;
+  if(sprint){sprint[ok?'right':'wrong']++;return save()}
+  const n=card.n,q=S.score[n]||(S.score[n]={s:0,m:0,lv:0,at:0});
+  undo={n,q:{...q},miss:S.miss[n]};q.l=card.dir;
+  if(ok){
+    if(q.lv){if(q.at<=today()){q.lv=Math.min(9,q.lv+1);q.at=today()+GAP[q.lv]}}
+    else{q.s++;due[n]=turn+1+q.s*2;if(q.s>=S.need)learn(n)}
+  }else{if(q.lv)q.b=1;q.s=q.lv=0;q.m=(q.m||0)+1;S.miss[n]=(S.miss[n]||0)+1;due[n]=turn+2}
+  save();
+}
+function learn(n){const q=S.score[n];q.lv=1;q.at=today()+1;delete q.b;delete S.miss[n]}
+function anim(c){const t=$('mural');t.classList.remove('ok','bad');void t.offsetWidth;t.classList.add(c)}
+function win(){mark(true);phase='won';paint();anim('ok');timer=setTimeout(next,sprint?260:parts(card.n).length>2?1200:750)}
+function lose(t){mark(false);put=t||'';E=[];$('answer').value='';phase=sprint?'flash':'fix';paint();anim('bad');if(sprint)timer=setTimeout(next,1100)}
+const MSG={near:'Almost: the vowel is long. Write juu and kyuu (じゅう, きゅう).',digits:'Answer this one in digits, like 14.',words:'Answer this one in romaji or kana, like juu yon.'};
+function check(text,typing){
+  if(phase==='won'||phase==='flash'||phase==='new'){if(!typing&&phase!=='flash')next();return}
+  if(phase!=='ask'&&phase!=='fix')return;
+  const r=judge(text,card.n,card.dir);
+  if(phase==='fix'){if(r==='ok'||(!typing&&!r))return next();if(!typing){E=[];msg=MSG[r]||'Not yet. Copy the red answer.';entry()}return}
+  if(r==='ok')return win();if(typing||!r)return;
+  if(r==='no')return lose(text.trim());
+  msg=MSG[r];entry();
+}
+function tap(x){ // on-screen keys: judged when right, or once as long as the answer
+  if(phase==='won')return next();if(phase!=='ask'&&phase!=='fix')return;
+  clearTimeout(wait);msg='';if(x==='del')E.pop();else E.push(x);entry();
+  const t=E.join(''),len=card.dir==='jp'?String(card.n).length:tiles(card.n).length;
+  if(E.length>len)return check(t);
+  if(E.length&&(E.length>=len||judge(t,card.n,card.dir)==='ok'))wait=setTimeout(()=>check(t),len===1&&card.dir==='num'?90:300);
+}
+// ---- sprint --------------------------------------------------------------
+const bestKey=()=>[...S.sets].sort().join(',')+'|'+S.dir;
+function ready(){clearInterval(clock);sprint=null;card=null;phase='ready';paint()}
+let clock=0;
+function go(){sprint={end:Date.now()+6e4,right:0,wrong:0};card=null;phase='';next();clearInterval(clock);clock=setInterval(tick,200);focus()}
+function tick(){if(!sprint)return clearInterval(clock);if(Date.now()<sprint.end)return status();clearInterval(clock);clearTimeout(timer);clearTimeout(wait);
+  const k=bestKey(),r=sprint.right,old=S.best[k]||0;last={r,w:sprint.wrong,old};if(r>old)S.best[k]=r;save();sprint=null;card=null;phase='over';paint()}
+let last=null;
+// ---- drawing: drill ------------------------------------------------------
+const kana=n=>parts(n).map(p=>`<span>${p.k}</span>`).join(''),esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function reading(n){
+  const p=parts(n),x=[];if(S.romaji)x.push(p.map(a=>a.r).join(' '));if(S.kanji)x.push(p.map(a=>a.j).join(''));
+  if(n<10&&p[0].alt.length)x.push('also '+p[0].alt[0][0]);
+  return[kana(n),x.join(' · ')];
+}
+function answer(){
+  const{n,dir,alt}=card;if(dir==='num')return reading(n);
+  const p=parts(n);return[fmt(n),alt?`${alt} is another name for ${p[0].k}`:p.length>1?p.map(a=>a.k+' '+fmt(a.v)).join(' + '):S.romaji?p[0].r:''];
+}
+function entry(){ // the line under the prompt: what you tapped, or the answer
+  const a=$('ans'),pad=mode()==='pad';$('tag').classList.toggle('long',phase!=='ask'&&card.dir==='num'&&tiles(card.n).join('').length>9);a.className='jp'+(phase==='fix'||phase==='flash'?' no':'');
+  if(phase==='ask')a.innerHTML=(pad?`<span class="ent">${E.join('')}</span>`:'')+(msg?`<small>${msg}</small>`:'');
+  else{const[x,y]=answer();const t=phase==='fix'?(E.length?E.join(''):msg||(put&&put.length<11?`You put ${esc(put)}. Copy the red one.`:'Copy the red one to go on.')):y;a.innerHTML=`<div>${x}</div>${t?`<small>${t}</small>`:''}`}
+}
+function status(){
+  if(view==='sprint'){
+    const left=sprint?Math.max(0,sprint.end-Date.now()):phase==='over'?0:6e4;$('bar').style.width=left/600+'%';
+    $('stat').textContent=sprint?`${Math.ceil(left/1e3)} s left · ${sprint.right} right`:`${label()} · best ${S.best[bestKey()]||0}`;return}
+  const k=order.filter(known).length,w=waiting().length;$('bar').style.width=(order.length?k/order.length*100:0)+'%';
+  $('stat').textContent=`${label()}: ${k} of ${order.length} learned${w?` · ${w} to review`:''}`;
+}
+function padHTML(){
+  const top=Math.max(...order,card.n),ks=[...card.ones,...(top>9?['じゅう']:[]),...(top>99?['ひゃく','びゃく','ぴゃく','ろっ','はっ']:[]),...(top>999?['せん','ぜん']:[]),...(top>9999?['まん']:[])];
+  const n=ks.length,cols=n<13?4:n>18?5:6,half=cols>>1,rows=Math.ceil(ks.length/cols)+1,p=$('pad'),jp=card.dir==='jp';
+  p.style.setProperty('--rows',Math.max(4,rows));p.className=(!jp&&cols>4?'six':'')+(rows>4?' tall':'');document.body.classList.toggle('full',rows>4);
+  const del='<button type="button" class="c" data-k="del" aria-label="Delete">⌫</button>',ok=s=>`<button type="button" class="g" data-k="ok" style="grid-column:span ${s}">Check</button>`;
+  p.style.gridTemplateColumns=`repeat(${jp?3:cols},minmax(0,1fr))`;
+  if(jp)p.innerHTML=[1,2,3,4,5,6,7,8,9].map(d=>`<button type="button" data-k="${d}">${d}</button>`).join('')+del+'<button type="button" data-k="0">0</button>'+ok(1);
+  else{const gap=cols*Math.ceil(ks.length/cols)-ks.length;p.innerHTML=ks.map((k,i)=>`<button type="button" class="jp" data-k="${k}"${i===ks.length-1&&gap?` style="grid-column:span ${gap+1}"`:''}>${k}</button>`).join('')+del.replace('class="c"',`class="c" style="grid-column:span ${half}"`)+ok(cols-half)}
+}
+const nextSet=()=>SETS.find(s=>!S.sets.includes(s[0]));
+function paint(){
+  if(view!=='drill'&&view!=='sprint')return;
+  $('tag').classList.remove('long');
+  const big=$('big'),pad=mode()==='pad',play=phase==='ask'||phase==='fix'||phase==='won'||phase==='flash';
+  if(card&&(phase==='ask'||phase==='new')&&pad)padHTML();
+  $('pad').hidden=!pad||!card;$('pad').classList.toggle('off',!play);$('form').hidden=pad||!play;
+  $('acts').hidden=play;
+  const act=a=>$('acts').innerHTML=a.map(([k,t],i)=>`<button type="button" data-act="${k}"${i?'':' class="go"'}>${t}</button>`).join('');
+  $('side').style.visibility=phase==='ask'||phase==='fix'?'':'hidden';$('side').textContent=phase==='fix'?'It was a slip':'Show me';
+  let ask,size='',txt;
+  if(card){
+    const{n,dir,alt}=card,jp=dir==='jp'&&phase!=='new',len=jp?(alt||parts(n).map(p=>p.k).join('')).length:fmt(n).length;
+    ask=phase==='new'?'New number':(card.kind==='review'?'Review: ':'')+(jp?(card.kind==='review'?'which':'Which')+' number is it?':(card.kind==='review'?'how':'How')+' do you say it?');
+    size=jp?(len>14?'xl':len>7?'l':len>3?'m':''):len>5?'m':'';txt=jp?(alt?`<span>${alt}</span>`:kana(n)):fmt(n);
+    if(phase==='new'){act([['got','Got it, ask me']]);const[x,y]=reading(n);$('ans').className='jp';$('ans').innerHTML=`<div>${x}</div><small>${y}</small>`}else entry();
+    $('answer').placeholder=phase==='fix'?'Copy it to go on':jp?'digits':'romaji or kana';$('answer').inputMode=jp?'numeric':'text';$('go').textContent=phase==='ask'?'Check':'Next';
+  }else if(phase==='done'){
+    const s=nextSet(),k=all().filter(n=>known(n)&&sc(n).at===today()+1).length;ask=`You know ${label()==='My misses'?'all your misses':label()}`;size='m';txt='できた！';
+    $('ans').className='jp';$('ans').innerHTML=`<small>dekita: you did it.${k?` ${k} come${k===1?'s':''} back tomorrow for review.`:''}</small>`;
+    act([...(s?[['more','Add '+s[1]]]:[]),['free','Keep drilling'],['sprint','Try a sprint']]);
+  }else if(phase==='ready'){ask='How many can you get?';txt='60';$('ans').className='jp';$('ans').innerHTML=`<small>As many as you can in 60 seconds. This doesn't change what you've learned.</small>`;act([['go','Start']])}
+  else{const n=last.r>last.old;ask=n&&last.old?'New best':'Right in 60 seconds';txt=last.r;$('ans').className='jp';$('ans').innerHTML=`<small>${last.w} missed · ${n?(last.old?'old best '+last.old:'your first score'):'best '+last.old}</small>`;act([['go','Go again'],['learn','Back to the drill']])}
+  $('ask').textContent=ask;big.className='jp '+size;big.innerHTML=txt;status();
+}
+// ---- drawing: other pages ------------------------------------------------
+function numbers(){
+  const m=Object.keys(S.miss).length,list=m||S.sets.includes('miss')?[...SETS,['miss','My misses',m+(m===1?' number':' numbers')]]:SETS,f=document.activeElement&&document.activeElement.dataset.set;
+  $('sets').innerHTML=list.map(([id,t,s])=>{const a=nums(id),k=a.filter(known).length;return`<button type="button" data-set="${id}" aria-pressed="${S.sets.includes(id)}"><b>${t}</b><small>${k?`${k} of ${a.length} learned`:s}</small><i style="--w:${a.length?k/a.length*100:0}%"></i></button>`}).join('');
+  if(f){const b=$('sets').querySelector(`[data-set="${f}"]`);if(b)b.focus({preventScroll:true})}
+  $('swap').hidden=!S.sets.some(id=>draw[id]);
+  const seg=(id,cur,o)=>$(id).innerHTML=o.map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${String(cur)===String(v)}">${t}</button>`).join('');
+  seg('dir',S.dir,[['mix','Both'],['num','14'],['jp','じゅうよん']]);seg('need',S.need,[[2,'2'],[3,'3'],[5,'5']]);seg('input',mode(),[['pad','Buttons'],['keys','Keyboard']]);
+  for(const i of['intro','romaji','kanji'])$(i).checked=S[i];
+}
+let peek=null;
+function wall(){
+  $('wall').innerHTML=[...order].sort((a,b)=>a-b).map(n=>`<button type="button" data-n="${n}" class="${known(n)?'s ':''}${S.miss[n]&&!sc(n).s?'x ':''}${peek===n?'k jp':''}" aria-label="${fmt(n)}, ${known(n)?'learned':sc(n).s+' of '+S.need}"><span>${peek===n?kana(n):fmt(n)}</span><i style="--w:${Math.min(100,sc(n).s/S.need*100)}%"></i></button>`).join('');
+}
+function progress(){
+  const t=today(),day=d=>{const x=S.days[d];return x?x[0]+x[1]:0};let run=0,d=day(t)?t:t-1;while(day(d)){run++;d--}
+  $('figs').innerHTML=[[all().filter(known).length,'numbers learned'],[waiting().length,'to review today'],[day(t),'answers today'],[run,run===1?'day in a row':'days in a row']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+  const w=span(t-6,t),top=Math.max(1,...w.map(day));
+  $('week').innerHTML=w.map(x=>`<div class="${day(x)?'':'z'}">${day(x)||''}<i style="height:${day(x)/top*82}px"></i>${x===t?'<b>Today</b>':['Thu','Fri','Sat','Sun','Mon','Tue','Wed'][x%7]}</div>`).join('');
+  wall();
+}
+function build(){const v=$('try').value.normalize('NFKC').replace(/[^\d]/g,''),n=+v;$('build').innerHTML=!v?'':n>99999?'<p>That is over 99,999. Try a smaller one.</p>':parts(n).map(p=>`<div><b>${fmt(p.v)}</b><span class="jp">${p.k}</span><small>${p.r}</small></div>`).join('')}
+// ---- moving around -------------------------------------------------------
+const VIEWS=['drill','sprint','numbers','progress','guide'];
+function show(){
+  const h=location.hash.slice(1),was=view;view=VIEWS.includes(h)?h:'drill';
+  if(was==='sprint'&&view!=='sprint'){clearInterval(clock);sprint=null;card=null;phase=''}
+  const d=view==='drill'||view==='sprint';$('v-drill').hidden=!d;for(const v of VIEWS.slice(2))$('v-'+v).hidden=v!==view;
+  document.querySelectorAll('nav a').forEach(a=>a.dataset.view===view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(was!==view)scrollTo(0,0);
+  if(view==='sprint'){if(!sprint)ready()}else if(view==='drill'){if(!phase||phase==='ready'||phase==='over'||(card&&!order.includes(card.n)&&card.kind==='learn'))next();else paint();focus()}
+  else if(view==='numbers')numbers();else if(view==='progress')progress();else build();
+}
+const to=v=>{if(location.hash==='#'+v)show();else location.hash=v};
+const focus=()=>{if(!coarse&&mode()==='keys'&&!$('form').hidden)$('answer').focus({preventScroll:true})};
+const reset=()=>{card=null;phase='';pool();save()};
+// ---- events --------------------------------------------------------------
+addEventListener('hashchange',show);
+$('pad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;if(k==='ok'){clearTimeout(wait);check(E.join(''))}else tap(k)});
+$('acts').addEventListener('click',e=>{const a=e.target.dataset.act;if(!a)return;
+  if(a==='got'){S.score[card.n]={s:0,m:0,lv:0,at:0};due[card.n]=turn+1;save();next()}
+  if(a==='more'){S.sets=[...S.sets.filter(x=>x!=='miss'),nextSet()[0]];reset();next()}
+  if(a==='free'){free=true;next()}if(a==='go')go();if(a==='sprint')to('sprint');if(a==='learn')to('drill');focus()});
+$('side').addEventListener('click',()=>{
+  if(phase==='ask')lose();
+  else if(phase==='fix'&&undo){const{n,q,miss}=undo;S.score[n]=q;if(miss)S.miss[n]=miss;else delete S.miss[n];const d=S.days[today()];if(d&&d[1])d[1]--;due[n]=turn+2;save();next()}
+  if(mode()==='keys')$('answer').focus({preventScroll:true})});
+let composing=false;
+$('form').addEventListener('submit',e=>{e.preventDefault();clearTimeout(wait);check($('answer').value);$('answer').focus({preventScroll:true})});
+$('answer').addEventListener('input',e=>{composing=!!e.isComposing;if(phase==='ask'&&msg){msg='';entry()}clearTimeout(wait);wait=setTimeout(()=>check($('answer').value,true),380)}); // short pause, so 100 isn't taken for 10
+$('answer').addEventListener('compositionend',()=>composing=false);
+addEventListener('keydown',e=>{ // a real keyboard also works with the buttons
+  if((view!=='drill'&&view!=='sprint')||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA/.test(e.target.tagName))return;
+  const onBtn=e.target.closest&&e.target.closest('button,a');
+  if(e.key==='Enter'&&!onBtn){const b=$('acts').hidden?null:$('acts').querySelector('button');e.preventDefault();if(b)b.click();else check(E.join(''))}
+  else if(mode()==='pad'&&card&&card.dir==='jp'&&/^\d$/.test(e.key))tap(e.key);else if(mode()==='pad'&&e.key==='Backspace')tap('del')});
+$('sets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.set,on=S.sets.includes(id);if(on&&S.sets.length===1)return;
+  S.sets=on?S.sets.filter(x=>x!==id):id==='miss'?['miss']:[...S.sets.filter(x=>x!=='miss'),id];reset();numbers()});
+$('swap').addEventListener('click',()=>{for(const id of S.sets)if(draw[id])S.draw[id]=draw[id]();reset();numbers()});
+for(const id of['dir','need','input'])$(id).addEventListener('click',e=>{const v=e.target.dataset.v;if(!v)return;S[id]=id==='need'?+v:v;if(id==='need')for(const n of all())if(!known(n)&&sc(n).s>=S.need)learn(n);card=null;phase='';save();numbers()});
+for(const i of['intro','romaji','kanji'])$(i).addEventListener('change',e=>{S[i]=e.target.checked;save()});
+$('wall').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.n;peek=peek===n?null:n;wall();$('wall').querySelector(`[data-n="${n}"]`).focus({preventScroll:true})});
+let sure=0;
+$('reset').addEventListener('click',()=>{const b=$('reset');if(!sure){b.textContent='Tap again to erase them';sure=setTimeout(()=>{sure=0;b.textContent='Start these numbers over'},3500);return}
+  clearTimeout(sure);sure=0;b.textContent='Start these numbers over';for(const n of order){delete S.score[n];delete S.miss[n]}if(S.sets.includes('miss'))S.sets=['a'];reset();progress()});
+$('copy').addEventListener('click',()=>{const c='KZ'+btoa(JSON.stringify(S)),say=t=>$('codemsg').textContent=t,t=$('code');t.value=c;
+  const hand=()=>{t.focus();t.select();say('Your code is in the box. Copy it from there.')};
+  try{navigator.clipboard.writeText(c).then(()=>say('Copied. Paste it on your other device.'),hand)}catch(e){hand()}});
+$('paste').addEventListener('click',()=>{let o=null;try{o=JSON.parse(atob($('code').value.trim().replace(/^KZ/,'')))}catch(e){}
+  if(!o||typeof o.score!=='object'){$('codemsg').textContent="That code didn't work. Copy the whole thing, starting with KZ.";return}
+  S=clean(o);S.input='';reset();$('code').value='';$('codemsg').textContent='Loaded. Your progress is on this device now.';progress()});
+$('try').addEventListener('input',build);
+// ---- phone keyboard: keep the tag and the box above it --------------------
+const vv=window.visualViewport,fit=()=>{root.style.setProperty('--vh',(vv?vv.height:innerHeight)+'px');if(document.body.classList.contains('typing'))scrollTo(0,0)};
+if(coarse){$('answer').addEventListener('focus',()=>{document.body.classList.add('typing');fit()});$('answer').addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==$('answer'))document.body.classList.remove('typing')},120));if(vv)vv.addEventListener('resize',fit)}
+// ---- dark mode -----------------------------------------------------------
+const sys=matchMedia('(prefers-color-scheme:dark)'),now=()=>window.kzMode||root.dataset.theme||(sys.matches?'dark':'light');
+function theme(){const t=now();if(root.dataset.now!==t)root.dataset.now=t;$('modet').textContent=t==='dark'?'Light mode':'Dark mode';document.querySelector('meta[name=theme-color]').content=t==='dark'?'#081c33':'#1a66a6'}
+$('mode').addEventListener('click',()=>{window.kzMode=now()==='dark'?'light':'dark';try{localStorage.setItem(KEY+'-mode',window.kzMode)}catch(e){}theme()});
+const themeWatch=new MutationObserver(theme);themeWatch.observe(root,{attributes:true,attributeFilter:['data-theme']});if(sys.addEventListener)sys.addEventListener('change',theme);theme();
+// ---- start ---------------------------------------------------------------
+$('ref').innerHTML=span(1,9).map(d=>`<tr><th scope="row">${d}</th>${[1,10,100,1000].map(u=>{const p=place(d,u);return`<td>${ODD[p.v]?`<em>${p.k}</em>`:p.k}</td>`}).join('')}</tr>`).join('');
+function start(d){S=clean(d&&d.S||load());pool();show()}
+start();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
